@@ -1,0 +1,42 @@
+ca-certificates	20250419+deb13u1
+curl	8.14.1-2+deb13u7
+libzim9:arm64	9.2.3-1.1+b1
+python3	3.13.5-1
+python3-bs4	4.13.4-2
+python3-libzim	3.6.0-1.1+b1
+python3-pydantic	2.10.6-2
+python3-pytest	8.3.5-2
+python3-setuptools	78.1.1-0.1
+python3-venv	3.13.5-1
+python3-wheel	0.46.1-2
+anyio==4.16.0
+certifi==2026.11.20
+# Editable Git install with no remote (field==1.1.0)
+-e /work/app
+genai-prices==0.0.73
+griffelib==2.5.0
+h11==0.16.0
+httpcore==1.0.9
+httpcore2==2.18.2
+httpx==0.29.0
+httpx2==2.18.2
+idna==3.22
+logfire-api==6.3.0
+opentelemetry-api==1.46.2
+prompt_toolkit==3.0.53
+pydantic==2.14.4
+pydantic-ai-slim==1.107.12
+pydantic-graph==1.107.12
+pydantic-monty==1.7.0
+pydantic-monty-client==1.7.0
+pydantic-monty-runtime==1.7.0
+pydantic_core==2.50.5
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+wcwidth==0.9.6
+version: 0 (unknown)
+built with Clang 21.0.0 for Android aarch64
+6e8f34cac967060aa042a8bd2f65f06cf960c3c58063d0fb1876a3fc755e02b8  /data/data/com.termux/files/usr/bin/llama-server
+aa9d6ed9fe58920883902ff4df72ffb8109d873169b49d1ecb2ef5785d33072a  /data/data/com.termux/files/usr/lib/libllama.so
+90eafe8db43c474944d0ed7eef2b4faa009091dd72d9390844be899dc85d63ca  /data/data/com.termux/files/usr/lib/libllama-server-impl.so

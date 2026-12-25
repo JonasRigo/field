@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title">
+  <title id="title">Field · Offline reference for Android</title>
+  <defs>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M25 21v8m-4-4h8" stroke="#90c3a9" opacity=".23"/>
+    </pattern>
+    <path id="ridge" d="M-330 220Q-320 60-203 34C-101 10-141-93-38-137S48-56 146-81 249 12 327 7 430-39 493-167"/>
+    <path id="ticks" d="M0-94v10M0 94V84M-94 0h10M94 0H84"/>
+  </defs>
+  <rect width="1200" height="270" rx="14" fill="#103834"/>
+  <rect width="1200" height="270" fill="url(#grid)"/>
+  <g transform="translate(902 117) rotate(-18)" fill="none" stroke="#72b39a" stroke-width="1.6" opacity=".5">
+    <use href="#ridge" y="-120"/><use href="#ridge" y="-100"/><use href="#ridge" y="-80"/><use href="#ridge" y="-60"/><use href="#ridge" y="-40"/><use href="#ridge" y="-20"/><use href="#ridge"/><use href="#ridge" y="20"/><use href="#ridge" y="40"/><use href="#ridge" y="60"/><use href="#ridge" y="80"/><use href="#ridge" y="100"/><use href="#ridge" y="120"/><use href="#ridge" y="140"/><use href="#ridge" y="160"/><use href="#ridge" y="180"/><use href="#ridge" y="200"/><use href="#ridge" y="220"/><use href="#ridge" y="240"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="66" y="152" font-size="136" font-weight="700" letter-spacing="-6" fill="#fff6dc">Field</text>
+    <text x="74" y="212" font-size="32" fill="#bce3cd">Offline reference for Android</text>
+  </g>
+  <g transform="translate(968 135)">
+    <circle r="105" fill="#103834" stroke="#bce3cd" stroke-width="2"/>
+    <circle r="76" fill="none" stroke="#72b39a" stroke-dasharray="2 6"/>
+    <g stroke="#fff6dc" stroke-width="3"><use href="#ticks"/><use href="#ticks" transform="rotate(30)"/><use href="#ticks" transform="rotate(60)"/></g>
+    <g transform="rotate(24)">
+      <path d="M0-88 21 0 0 88-21 0Z" fill="#fff6dc"/>
+      <path d="M0-88 21 0H-21Z" fill="#ff854e"/>
+      <path d="M0-88 21 0 0 88Z" opacity=".17"/>
+      <circle r="9" fill="#103834" stroke="#fff6dc" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

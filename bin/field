@@ -1,0 +1,30 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eu
+umask 077
+export PATH="$PREFIX/bin:$PATH"
+home="$HOME/field"
+guest=(proot-distro login "${FIELD_GUEST:-field-debian}" --bind "$home:/work")
+python=/opt/field-venv/bin/python
+# A separate login keeps the supervisor alive when the CLI's PRoot session ends.
+case "${1:-} ${2:-}" in
+  "model start"|"ask "*)
+    dir=$(mktemp -d "$home/state/wake.XXXXXXXX")
+    mkfifo "$dir/request"
+    exec 7<>"$dir/request"
+    cleanup() {
+      printf 'done\n' >&7
+      exec 7>&-
+      unlink "$dir/request"
+      rmdir "$dir"
+    }
+    trap cleanup EXIT
+    (
+      if read -r -t 600 message <&7 && [[ "$message" == start ]]; then
+        exec 7>&-
+        exec "${guest[@]}" -- "$python" -m field model foreground
+      fi
+    ) </dev/null >/dev/null 2>&1 &
+    "${guest[@]}" -- env FIELD_WAKE="/work/state/${dir##*/}/request" "$python" -m field "$@"
+    ;;
+  *) exec "${guest[@]}" -- "$python" -m field "$@" ;;
+esac

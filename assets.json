@@ -1,0 +1,24 @@
+{
+  "zim": {
+    "id": "simple-en",
+    "language": "en",
+    "release": "2026-09",
+    "publisher": "Kiwix / Simple English Wikipedia",
+    "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en-simple_all_nopic_2026-09.zim",
+    "path": "knowledge/wikipedia_en-simple_all_nopic_2026-09.zim",
+    "size": 1094936257,
+    "digest": "ee93790aa7907c41570b0861fa15c3645bbcf6da208fd2a426a62459231a66f4",
+    "provenance": "Kiwix .zim.sha256"
+  },
+  "model": {
+    "id": "Qwen3.5-4B-Q4_K_M",
+    "language": "multilingual",
+    "release": "2026-03-02",
+    "publisher": "Unsloth",
+    "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf",
+    "path": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "size": 2740937888,
+    "digest": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "provenance": "Hugging Face LFS SHA-256"
+  }
+}

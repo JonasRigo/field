@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "field"
+version = "1.1.0"
+description = "Offline Wikipedia search and local, cited answers for Android with Termux"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = ["pydantic-ai-slim==1.107.12", "pydantic-monty==1.7.0", "prompt-toolkit==3.0.53"]
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
