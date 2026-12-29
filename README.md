@@ -54,6 +54,10 @@ Run `field chat` and type a message, or choose a tool directly.
 /quit
 ```
 
+After a lookup the room switches to **discuss**. Ask a follow-up without another search. Use `/rooms` to see rooms, `/room study` to switch, `/room -` to go back and `/auto` to resume automatic routing. Try `/calc ans*2` to double your last result.
+
+**Optional web research** uses [OpenRouter and local MiniLM embeddings](docs/chat.md#optional-web-research). Start with `/web question`. **Plain follow-ups stay on the paid model** until you leave with `/offline`. Use `/web` again to search, `/save` to keep an explanation and `/recall topic` to read saved material offline. Rooms reopen locally with a short recap for Qwen.
+
 Chat remembers completed turns in an **unencrypted local SQLite database**. Use `/forget yes` to clear the current room. One-off lookups save no chat history, though the source cache can reveal topics you looked up. [Memory, privacy and Python limits](docs/chat.md)
 
 ## What to expect

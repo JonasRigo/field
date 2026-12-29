@@ -41,7 +41,7 @@ To choose a thread count or disable automatic startup, edit `~/field/state/setti
 }
 ```
 
-Supported thread counts are 2, 4 and 6. The idle setting accepts 30–1800 seconds, with an effective minimum of 220 seconds to protect longer generations. Stop and start the model after editing settings. Use Ctrl+C to cancel a command.
+Supported thread counts are 2, 4 and 6. The idle setting accepts 30–1800 seconds, with an effective minimum of 310 seconds to protect longer generations. Stop and start the model after editing settings. Use Ctrl+C to cancel a command.
 
 ## Recovery
 

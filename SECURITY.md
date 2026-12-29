@@ -20,3 +20,9 @@ Keep independent copies of critical references. Field cannot dispatch help or ve
 ## Reporting a concern
 
 If the repository offers **Security → Report a vulnerability**, use that private channel. Otherwise, ask the maintainer for a private reporting channel without posting exploit details or personal data. Include affected versions, impact and a minimal example using invented data. Never attach a real database, credentials, private manual or chat transcript.
+
+## Optional online research
+
+The `/web` command starts paid research with OpenRouter and its model and search providers. **While the prompt shows `ONLINE $`, plain messages and recent research history go to OpenRouter.** Each `/web` also enables search. Use `/offline` before entering private material. Switching rooms and restarting chat return to local operation. Only `/resume` reopens a saved thread. Local chat history and indexed notes stay on the device. Clearing local data cannot erase copies retained by providers.
+
+Avoid sensitive data. Use the masked `/key` prompt, never a command containing a key. The key persists as plaintext in `~/field/state/openrouter.key` (0600). Processes running under the same Termux account can read it. Use `/key session` to avoid writing a new key to disk. Use `/key clear` to delete the saved file and session override. This does not revoke the credential at OpenRouter or remove environment variables. The offline Python tool and local model cannot select web search automatically. Web results are untrusted. Research transcripts, notes, saved excerpts, URLs and local embeddings are unencrypted and removed with the room history.

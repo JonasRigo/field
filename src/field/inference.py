@@ -86,10 +86,10 @@ class Client:
         )
         schema = obj(
             status={"type": "string", "enum": ["answered", "insufficient"]},
-            claims={"type": "array", "items": claim, "maxItems": 4},
+            claims={"type": "array", "items": claim, "maxItems": 5},
             clarification={"type": "null"},
         )
-        answer = validate(self.complete(messages, schema, 440), n)
+        answer = validate(self.complete(messages, schema, 700), n)
         supported = []
         for c in answer.claims:
             try:

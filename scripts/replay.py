@@ -11,10 +11,10 @@ for line in sys.stdin:
         excerpts, claims = output.split("Local synthesis • check against excerpts\n")
         items = [
             SimpleNamespace(text=t.strip())
-            for t in re.split(r"^E\d+ [^\n]*\n", excerpts, flags=re.M)[1:3]
+            for t in re.split(r"^E\d+ [^\n]*\n", excerpts, flags=re.M)[1:4]
         ]
         parsed = []
-        for claim in claims.splitlines():
+        for claim in filter(str.strip, claims.splitlines()):
             text, refs = claim.rsplit(" [", 1)
             parsed.append(dict(text=text, sources=refs[:-1].split(", ")))
         try:

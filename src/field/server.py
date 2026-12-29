@@ -64,7 +64,7 @@ def client(touch=True):
         if not running() or not info.exists() or json.loads(info.read_text()) != data:
             raise RuntimeError("model stopped during request")
 
-    return Client(data["key"], seconds=210, guard=unchanged)
+    return Client(data["key"], seconds=300, guard=unchanged)
 
 
 def serve(model, threads):
@@ -136,7 +136,7 @@ def serve(model, threads):
                 heartbeat.touch()
                 publish(True)
                 while child.poll() is None and not stopfile.exists():
-                    if time.time() - heartbeat.stat().st_mtime > max(idle, 220):
+                    if time.time() - heartbeat.stat().st_mtime > max(idle, 310):
                         break
                     time.sleep(0.5)
             finally:

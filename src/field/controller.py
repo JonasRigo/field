@@ -130,7 +130,7 @@ def run(db, q, mode, reader=None, start=server.start, reply=None):
         model = start()
         old = signal.signal(signal.SIGALRM, timeout)
         try:
-            signal.alarm(210)
+            signal.alarm(300)
             answer, count = model.answer(q, hits[:3])
         finally:
             signal.alarm(0)
@@ -143,6 +143,7 @@ def run(db, q, mode, reader=None, start=server.start, reply=None):
                     f"{c.text} [{', '.join(c.sources)}]" for c in answer.claims
                 )
             for claim in answer.claims:
+                print()
                 print(claim.text, "[" + ", ".join(claim.sources) + "]")
         else:
             print("Insufficient evidence.")

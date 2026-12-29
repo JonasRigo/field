@@ -39,15 +39,23 @@ flowchart TD
 
 [Context assembly](../src/field/context.py) asks the running server to apply its chat template and tokenize the result. The 4,096-token slot allows at most 3,100 input tokens. If necessary, Field removes the lowest-ranked whole excerpt and counts again. When counting fails or no complete excerpt fits, the original text remains available.
 
-[Inference](../src/field/inference.py) requests a structured answer with up to four claims and a 440-token output cap. [Validation](../src/field/validation.py) checks the schema, source aliases, generated references, numbers and vocabulary overlap. Individual unsupported claims can be dropped. A valid alias alone cannot establish that the claim is true.
+[Inference](../src/field/inference.py) requests a structured answer with up to five claims and a 700-token output cap. [Validation](../src/field/validation.py) checks the schema, source aliases, generated references, numbers and vocabulary overlap. Individual unsupported claims can be dropped. A valid alias alone cannot establish that the claim is true.
 
 [The supervisor](../src/field/server.py) starts the native Android server on `127.0.0.1:8080` with a private key, one slot and CPU inference. A private FIFO lets the native launcher start a separate guest login for one-off requests. Chat can start a server inside its own guest. Search, read and the explicit emergency reader never initiate generation.
 
 ## Chat and persistence
 
-[Chat](../src/field/chat.py) uses a Pydantic AI FunctionModel adapter and registered tools. Slash commands bypass model selection. Natural-language requests can use a local routing call before a tool runs. Direct conversation can generate an uncited answer.
+[Chat](../src/field/chat.py) uses a Pydantic AI FunctionModel adapter and registered tools. The room stores a reference to the latest lookup. Discussion disables new automatic searches, while still allowing calculation. Natural-language requests can use a local routing call before a tool runs. Direct conversation can generate an uncited answer.
 
-[Memory](../src/field/memory.py) stores serialized user and assistant messages plus a room-filtered FTS5 index. The history processor selects whole turns and measures the final prompt against the server’s token budget. [Computing](../src/field/computing.py) runs short Python snippets in a fresh Monty interpreter. See [privacy and limits](chat.md#privacy-and-context).
+[Memory](../src/field/memory.py) stores serialized user and assistant messages plus a room-filtered FTS5 index. The history processor extracts short, question-relevant passages from the latest exchange and one older match. The local router bounds reference text separately and measures the final prompt against the server’s token budget. [Computing](../src/field/computing.py) runs short Python snippets in a fresh Monty interpreter. See [privacy and limits](chat.md#privacy-and-context).
+
+## Optional web research
+
+A successful `/web` activates a paid OpenRouter thread. Plain messages reuse that model with bounded thread history. Only `/web` enables the search plugin. The active thread ID lives in memory. SQLite keeps room-scoped research turns in a separate table so `/resume` can reopen the latest thread. Starting chat or changing rooms always selects local inference.
+
+The local room stores a reference to the research thread and the boundary of the preceding local conversation. Qwen receives a short extract for follow-ups. Local history, tool results and library records are excluded from the OpenRouter request builder.
+
+[Research](../src/field/research.py) indexes provider citation excerpts automatically and notes on explicit `/save`. A local quantized MiniLM encoder runs on CPU. Field stores normalized vectors in room-scoped SQLite rows and ranks them by dot product. Automatic matching uses a 0.50 threshold and explicit `/recall` uses 0.25. Neither the local model nor retrieved text can issue network requests.
 
 ## Where downloads occur
 
